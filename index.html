@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahmad Tahir — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of M. Ahmad Tahir, a front-end developer and AI engineer based in Lahore. Shows his about, work experience at Analytiverse, Cyberties and Rank Orbit, projects like the LuxiPath dyslexia web app, a skills grid, education, certifications and contact details. Reads like a modern single-page developer resume website." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Layout: single column, sticky nav, sectioned resume-site. Display = Bricolage Grotesque, body = IBM Plex Sans. */
+  :root{
+    --bg:#f5f7f8; --surface:#ffffff; --surface-2:#eef2f4; --ink:#141b22; --muted:#55636f;
+    --accent:#0e9f8e; --accent-2:#c8792b; --border:#dde4e8; --ring:#0e9f8e;
+    --shadow:0 1px 2px rgba(20,27,34,.06),0 8px 24px rgba(20,27,34,.06);
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#161c24; --surface-2:#1c242e; --ink:#e9eef3; --muted:#93a1b0;
+    --accent:#58d3c4; --accent-2:#f0a85c; --border:#273039; --ring:#58d3c4;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0d1117; --surface:#161c24; --surface-2:#1c242e; --ink:#e9eef3; --muted:#93a1b0;
+    --accent:#58d3c4; --accent-2:#f0a85c; --border:#273039; --ring:#58d3c4;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;font-weight:700;
+    line-height:1.08;text-wrap:balance;margin:0}
+  a{color:inherit;text-decoration:none}
+  .accent{color:var(--accent)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:700;letter-spacing:.2px}
+  .mono{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:var(--accent);color:#07130f;font-weight:700;font-family:"Bricolage Grotesque";font-size:15px}
+  :root[data-theme="dark"] .mono,:root:not([data-theme="light"]) .mono{color:#06211d}
+  nav.links{display:flex;gap:26px}
+  nav.links a{color:var(--muted);font-size:14.5px;font-weight:500}
+  nav.links a:hover{color:var(--ink)}
+  @media (max-width:720px){nav.links{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;
+    font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .hero h1{font-size:clamp(40px,8vw,74px);margin:18px 0 6px;font-variant-numeric:tabular-nums}
+  .role{font-size:clamp(18px,3.4vw,25px);color:var(--muted);font-weight:500;font-family:"Bricolage Grotesque"}
+  .role b{color:var(--ink);font-weight:700}
+  .lede{max-width:62ch;margin:22px 0 0;color:var(--muted);font-size:17px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:11px;
+    font-weight:600;font-size:15px;border:1px solid var(--border);background:var(--surface);
+    box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#06211d;border-color:transparent}
+  :root:not([data-theme="light"]) .btn.primary,:root[data-theme="dark"] .btn.primary{color:#06211d}
+  .btn svg{width:17px;height:17px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:30px;color:var(--muted);font-size:14.5px}
+  .meta-row span{display:inline-flex;align-items:center;gap:8px}
+  .meta-row svg{width:16px;height:16px;color:var(--accent)}
+
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--border)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(23px,4vw,30px)}
+  .sec-no{font-family:"Bricolage Grotesque";color:var(--accent);font-weight:700;font-size:15px}
+
+  /* experience timeline */
+  .xp{display:grid;gap:16px}
+  .job{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 22px;box-shadow:var(--shadow)}
+  .job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline}
+  .job h3{font-size:19px}
+  .job .co{color:var(--accent);font-weight:600}
+  .when{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rolechips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
+  .chip.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+  .job ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+  .job li{margin:6px 0}
+  .job li::marker{color:var(--accent)}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+  .tag{font-size:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:3px 9px;border-radius:7px;font-weight:600}
+  .proj-kicker{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skillcol h3{font-size:15px;margin-bottom:12px;color:var(--ink)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:13.5px;font-weight:500;padding:7px 13px;border-radius:9px;background:var(--surface);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow)}
+
+  /* education + certs */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}}
+  .edu{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .edu h3{font-size:17px}
+  .edu .sub{color:var(--accent);font-weight:600;font-size:14px;margin-top:2px}
+  .edu .when{display:block;margin-top:4px}
+  .certs{columns:2;column-gap:28px}
+  @media (max-width:560px){.certs{columns:1}}
+  .certs li{margin:7px 0;color:var(--muted);font-size:14px;break-inside:avoid}
+  .certs li::marker{color:var(--accent)}
+
+  /* contact */
+  .contact{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:34px 26px;
+    box-shadow:var(--shadow);text-align:center}
+  .contact h2{font-size:clamp(24px,5vw,34px)}
+  .contact p{color:var(--muted);max-width:52ch;margin:12px auto 22px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+  footer{padding:34px 0 50px;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--border)}
+  :focus-visible{outline:2.5px solid var(--ring);outline-offset:3px;border-radius:6px}
+  .note{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---------- motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes floatbg{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-4%) scale(1.06)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+    50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 5%,transparent)}}
+
+  /* drifting aurora behind the hero */
+  .hero{position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -15% auto -15%;height:520px;z-index:-1;pointer-events:none;
+    background:radial-gradient(55% 60% at 22% 18%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 70%),
+               radial-gradient(45% 55% at 86% 8%,color-mix(in srgb,var(--accent-2) 26%,transparent),transparent 72%);
+    filter:blur(22px);opacity:.7;animation:floatbg 16s ease-in-out infinite}
+  .dot{animation:pulse 2.4s ease-in-out infinite}
+
+  /* hero entrance on load (only when JS confirms, to avoid flash of hidden content) */
+  .js .hero .eyebrow,.js .hero h1,.js .hero .role,.js .hero .lede,.js .hero .cta,.js .hero .meta-row{
+    opacity:0;animation:rise .72s cubic-bezier(.2,.75,.2,1) forwards}
+  .js .hero h1{animation-delay:.07s}
+  .js .hero .role{animation-delay:.15s}
+  .js .hero .lede{animation-delay:.24s}
+  .js .hero .cta{animation-delay:.33s}
+  .js .hero .meta-row{animation-delay:.42s}
+
+  /* scroll reveal */
+  .js [data-reveal]{opacity:0;transform:translateY(24px);
+    transition:opacity .6s ease,transform .6s cubic-bezier(.2,.75,.2,1)}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+
+  /* animated nav underline */
+  nav.links a{position:relative}
+  nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .26s ease}
+  nav.links a:hover::after{transform:scaleX(1)}
+
+  /* hover lift */
+  .card,.job{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .card:hover,.job:hover{transform:translateY(-4px);
+    border-color:color-mix(in srgb,var(--accent) 40%,var(--border));
+    box-shadow:0 2px 6px rgba(20,27,34,.08),0 16px 40px rgba(20,27,34,.12)}
+  .pill,.tag,.chip{transition:transform .15s ease,border-color .15s ease,color .15s ease}
+  .pill:hover{transform:translateY(-2px);color:var(--accent);
+    border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+  .brand .mono{transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+  .brand:hover .mono{transform:rotate(-8deg) scale(1.06)}
+
+  @media (prefers-reduced-motion:reduce){
+    .js .hero .eyebrow,.js .hero h1,.js .hero .role,.js .hero .lede,.js .hero .cta,.js .hero .meta-row,
+    .js [data-reveal]{animation:none!important;opacity:1!important;transform:none!important}
+    .hero::before,.dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mono">AT</span>Ahmad Tahir</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="border-top:none" id="about">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Lahore, Pakistan · Available for work</span>
+    <h1>M. Ahmad Tahir</h1>
+    <div class="role"><b>Front-End Developer</b> &amp; <b>AI Engineer</b></div>
+    <p class="lede">Software Engineering graduate who builds high-performance, SEO-friendly interfaces in
+      React and Next.js, and works on AI model evaluation and quality engineering. I care about clean UI/UX,
+      performance, and shipping scalable products that hold up in the real world.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:mr.ahmadtahir12@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmad-web-developer/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.3 8.5h3.3V21H3.3V8.5Zm5.6 0h3.16v1.7h.05c.44-.8 1.52-1.65 3.13-1.65 3.34 0 3.96 2.1 3.96 4.84V21h-3.3v-5.53c0-1.32-.03-3.02-1.9-3.02-1.9 0-2.19 1.44-2.19 2.93V21H8.9V8.5Z"/></svg>
+        LinkedIn</a>
+    </div>
+    <div class="meta-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>mr.ahmadtahir12@gmail.com</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+92 307 6115836</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>Experience</h2></div>
+    <div class="xp">
+
+      <article class="job">
+        <div class="job-top">
+          <h3>Analytiverse <span class="co">· AI &amp; Data</span></h3>
+          <span class="when">Mar 2026 – Present</span>
+        </div>
+        <div class="rolechips"><span class="chip live">Business Analyst</span><span class="chip live">AI Engineer</span></div>
+        <ul>
+          <li><b>Business Analyst —</b> evaluated AI model responses against business requirements, acceptance criteria and quality standards across diverse scenarios, checking task completion, factual accuracy, compliance and user experience.</li>
+          <li>Performed requirements validation by comparing outputs to expected outcomes, documented findings, and flagged gaps, inconsistencies and process-improvement opportunities to raise model reliability.</li>
+          <li>Prepared structured reports and quality assessments that supported data-driven decisions and product improvements.</li>
+          <li><b>AI Engineer —</b> build and harden agentic AI benchmark tasks and evaluation rubrics used to measure frontier LLMs on reasoning and tool-use.</li>
+          <li>Develop deterministic and LLM-judge verifiers plus automated QC checks in Python to score model accuracy, reliability and fairness, and run evaluation pipelines end to end.</li>
+          <li>Diagnose model failure modes and prompt/data issues, implement fixes that improve task validity and model discrimination, and turn run data into metrics and reports that guide model and product decisions.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>Freelance Web Developer</h3>
+          <span class="when">2024 – Present</span>
+        </div>
+        <ul>
+          <li>Deliver modern, responsive and scalable web solutions for clients using Shopify, WordPress and React.</li>
+          <li>Own projects end to end — from UI build and integrations to performance, SEO and handoff.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>Cyberties Solutions</h3>
+          <span class="when">Mar 2023 – Nov 2023</span>
+        </div>
+        <ul>
+          <li>Developed and maintained Shopify e-commerce websites, optimizing functionality and user experience.</li>
+          <li>Set up and configured payment gateways and shipping methods; troubleshot and resolved technical issues with the team.</li>
+          <li>Researched industry best practices to improve website performance and usability.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>Rank Orbit <span class="co">· Business Development</span></h3>
+          <span class="when">Internship</span>
+        </div>
+        <ul>
+          <li>Contributed to client acquisition, lead generation and market research in a fast-paced business-development firm.</li>
+          <li>Helped build client relationships, prepared business proposals, and supported sales strategies that drove growth.</li>
+          <li>Sharpened communication, negotiation and analytical skills against real business objectives.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Projects</h2></div>
+    <div class="grid">
+      <article class="card">
+        <span class="proj-kicker">Final Year Project</span>
+        <h3>LuxiPath — Dyslexia Support App</h3>
+        <p>A web application designed for people with dyslexia, easing reading, writing and letter/number
+          organization through a focused, accessible interface. Firebase handles authentication, real-time
+          database and cloud storage.</p>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">Firebase</span><span class="tag">Tailwind CSS</span><span class="tag">Accessibility</span></div>
+      </article>
+      <article class="card">
+        <span class="proj-kicker">Client Work</span>
+        <h3>Shopify Storefronts</h3>
+        <p>Built and maintained Shopify e-commerce stores — theme customization, payment gateways, shipping
+          configuration and conversion-focused UX.</p>
+        <div class="tags"><span class="tag">Shopify</span><span class="tag">E-commerce</span><span class="tag">UX</span></div>
+      </article>
+      <article class="card">
+        <span class="proj-kicker">Client Work</span>
+        <h3>WordPress Websites</h3>
+        <p>Delivered multiple responsive WordPress websites for clients, with custom layouts, plugins and
+          on-page SEO.</p>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">Responsive</span><span class="tag">SEO</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skillcol"><h3>Frontend</h3><div class="pills">
+        <span class="pill">React.js</span><span class="pill">Next.js</span><span class="pill">JavaScript</span>
+        <span class="pill">TypeScript</span><span class="pill">HTML5</span><span class="pill">CSS3</span></div></div>
+      <div class="skillcol"><h3>UI &amp; Styling</h3><div class="pills">
+        <span class="pill">Tailwind CSS</span><span class="pill">Bootstrap</span><span class="pill">Responsive Design</span>
+        <span class="pill">Design Systems</span></div></div>
+      <div class="skillcol"><h3>Frameworks &amp; Tools</h3><div class="pills">
+        <span class="pill">REST API Integration</span><span class="pill">Git &amp; GitHub</span><span class="pill">Firebase</span>
+        <span class="pill">Python</span></div></div>
+      <div class="skillcol"><h3>Performance</h3><div class="pills">
+        <span class="pill">UI Performance</span><span class="pill">SEO Best Practices</span><span class="pill">Cross-browser</span></div></div>
+      <div class="skillcol"><h3>Languages</h3><div class="pills">
+        <span class="pill">JavaScript</span><span class="pill">C++</span><span class="pill">Java</span></div></div>
+      <div class="skillcol"><h3>AI / Evaluation</h3><div class="pills">
+        <span class="pill">LLM Evaluation</span><span class="pill">Benchmark QC</span><span class="pill">Prompt &amp; Data Quality</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>Education &amp; Certifications</h2></div>
+    <div class="two">
+      <div class="edu">
+        <h3>Bachelor of Software Engineering</h3>
+        <div class="sub">Riphah International University, Lahore</div>
+        <span class="when">Fall 2021 – 2025</span>
+      </div>
+      <div class="edu">
+        <h3>Intermediate — Pre-Engineering</h3>
+        <div class="sub">KIPS College, Garden Town, Lahore</div>
+      </div>
+    </div>
+    <div class="edu" style="margin-top:16px">
+      <h3 style="margin-bottom:10px">Certifications</h3>
+      <ul class="certs">
+        <li>Java Programming Certification</li>
+        <li>C++ Decision Programming</li>
+        <li>Object-Oriented Programming in Java</li>
+        <li>C++ Essentials 2</li>
+        <li>Ordered Data Structures</li>
+        <li>Building a Dynamic Web App with PHP &amp; MySQL</li>
+        <li>Introduction to HTML5</li>
+        <li>Introduction to TCP/IP</li>
+        <li>The Bits and Bytes of Computer Networking</li>
+        <li>Configure VLANs on Cisco Switches</li>
+        <li>Computer Hardware and Software</li>
+        <li>Mathematical Thinking in Computer Science</li>
+        <li>Methods for Solving Problems</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's build something</h2>
+      <p>Open to front-end, full-stack and AI-engineering roles and freelance projects. The fastest way to
+        reach me is email or LinkedIn.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:mr.ahmadtahir12@gmail.com">mr.ahmadtahir12@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmad-web-developer/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="tel:+923076115836">+92 307 6115836</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 M. Ahmad Tahir · Front-End Developer &amp; AI Engineer · Lahore, Pakistan</div>
+</footer>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var sel = ['.sec-head','.job','.card','.skillcol','.edu','.contact','footer .wrap'];
+  sel.forEach(function(s){ d.querySelectorAll(s).forEach(function(el){ el.setAttribute('data-reveal',''); }); });
+  var items = d.querySelectorAll('[data-reveal]');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target;
+      var sibs = el.parentNode ? el.parentNode.querySelectorAll(':scope > [data-reveal]') : [];
+      var i = Array.prototype.indexOf.call(sibs, el); if(i < 0) i = 0;
+      el.style.transitionDelay = (Math.min(i,6) * 70) + 'ms';
+      el.classList.add('is-in');
+      io.unobserve(el);
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
